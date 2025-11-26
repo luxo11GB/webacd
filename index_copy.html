@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Administración de Centros de Datos – UNS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Sitio institucional de apoyo al curso Administración de Centros de Datos, Universidad Nacional del Santa."
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    document.documentElement.classList.toggle(
+      "dark",
+      localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    );
+  </script>
+  <style>
+    .fade-in {
+      animation: fadeIn 0.9s ease forwards;
+    }
+
+    .slide-up {
+      animation: slideUp 0.7s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0}
+      to { opacity: 1}
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0}
+      to { transform: translateY(0); opacity: 1}
+    }
+    :root {
+      --primary: #003366;   /* azul institucional */
+      --secondary: #f5b100; /* dorado/acento */
+      --bg: #f4f6fb;
+      --text: #222222;
+      --muted: #666666;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #001b3d);
+      color: white;
+      padding: 1.5rem 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .header-text h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+    }
+
+    .header-text p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(245, 177, 0, 0.12);
+      color: #ffe28a;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(245, 177, 0, 0.5);
+    }
+
+    main {
+      padding: 1.5rem 1rem 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .card h2 span.icon {
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: #e3ebff;
+      color: #12306b;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .pill.alt {
+      background: #fff4d6;
+      color: #614100;
+    }
+
+    ul, ol {
+      margin-left: 1rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    ul li, ol li {
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.2rem;
+      color: #111827;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .highlight-box {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
+      border-left: 4px solid var(--secondary);
+      background: #fffaf0;
+      font-size: 0.9rem;
+      color: #5b4400;
+    }
+
+    .steps-list {
+      margin-top: 0.4rem;
+    }
+
+    .steps-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .kpi {
+      padding: 0.55rem 0.6rem;
+      border-radius: 10px;
+      background: #f0f4ff;
+      font-size: 0.8rem;
+      color: #1f2933;
+    }
+
+    .kpi strong {
+      display: block;
+      font-size: 0.78rem;
+      color: #0b1f4a;
+      margin-bottom: 0.1rem;
+    }
+
+    .tagline {
+      font-size: 0.85rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      padding: 1rem;
+      font-size: 0.78rem;
+      text-align: center;
+      color: var(--muted);
+      background: #f0f2f7;
+    }
+
+    a {
+      color: #0f5fba;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .small {
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 fade-in">
+
+  <!-- NAVBAR institucional UNS -->
+   <nav class="bg-blue-900 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+
+      <div class="flex items-center gap-3">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvRl4lJ7lG3hEtFvoeXd7OohYMZpTxtcyfzg&s" class="w-40 h-20 hidden sm:block">
+        <span class="text-xl font-bold tracking-wide">UNS - Ingeniería de Sistemas</span>
+      </div>
+      <button id="themeToggle"
+      class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-md transition text-sm">
+        🌙 Modo Oscuro
+        </button>
+    </div>
+
+
+    
+   </nav>
+  <!-- HEADER -->
+  <header class="bg-white dark:bg-gray-900 shadow-lg slide-up">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex items-center gap-6">
+      
+      <div class="w-16 h-16 rounded-full bg-blue-700 dark:bg-blue-600 flex items-center justify-center text-white text-xl font-bold">
+        UNS
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-bold">Administración de Centros de Datos</h1>
+        <p class="text-gray-600">
+          Universidad Nacional del Santa · Escuela Profesional de Ingeniería de Sistemas e Informática
+        </p>
+        <span class="mt-2 inline-block bg-blue-100 text-blue-700 px-3 py-1 rounded text-sm font-semibold">
+          Semana 12 · Centros de Datos en la Nube
+        </span>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <!-- MAIN -->
+  <main class="max-w-6xl mx-auto px-4 my-10 fade-in">
+
+    <!-- GRID PRINCIPAL -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Sección principal -->
+      <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-xl lg:col-span-2 slide-up">
+
+        <h2 class="text-2xl font-bold mb-3 flex items-center gap-2">
+          ☁️ <span>Presentación del curso y la práctica</span>
+        </h2>
+
+        <p class="mb-4">
+          Este sitio web es un recurso institucional de apoyo al curso
+          <strong>Administración de Centros de Datos</strong>, enfocado en la
+          <strong>Semana 12: Centros de Datos en la Nube</strong>.
+        </p>
+
+        <h3 class="text-lg font-semibold mt-6 mb-2">Objetivo de la práctica</h3>
+        <p>
+          Desplegar un <strong>servicio web básico en la nube</strong>, evaluar su rendimiento,
+          costos y contrastarlo con un centro de datos físico tradicional.
+        </p>
+
+        <!-- PILLS -->
+        <div class="flex flex-wrap gap-2 my-4">
+          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm">Cloud Computing</span>
+          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm">Data Centers</span>
+          <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-full text-sm">IaaS · PaaS · SaaS</span>
+          <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-full text-sm">UNS · Innovación</span>
+        </div>
+
+        <h3 class="text-lg font-semibold">Competencias</h3>
+        <ul class="list-disc ml-6 space-y-1">
+          <li>Comprender arquitectura cloud moderna.</li>
+          <li>Configurar y desplegar servicios cloud.</li>
+          <li>Analizar rendimiento y costos.</li>
+          <li>Formar criterio estratégico.</li>
+        </ul>
+
+        <div class="border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-950 p-4 mt-6 rounded">
+          <strong>Importante:</strong> El valor de la nube está en el diseño técnico responsable.
+        </div>
+
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-xl slide-up">
+        <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+          📌 Información rápida
+        </h2>
+
+        <p class="text-sm"><strong>Docente:</strong> (Nombre del docente)</p>
+        <p class="text-sm"><strong>Ciclo:</strong> X · Pregrado</p>
+        <p class="text-sm mb-4"><strong>Modalidad:</strong> Laboratorio + Cloud</p>
+
+        <h3 class="text-lg font-semibold">Resultados esperados</h3>
+        <ul class="list-disc ml-6 text-sm space-y-1">
+          <li>Publicación web en la nube.</li>
+          <li>Estimación de costos.</li>
+          <li>Comparación entre Nube vs. Físico.</li>
+        </ul>
+
+        <h3 class="text-lg font-semibold mt-6">KPIs</h3>
+        <div class="grid grid-cols-2 gap-3 text-sm mt-2">
+          <div class="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+            <strong>Disponibilidad</strong><br>Uptime.
+          </div>
+          <div class="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+            <strong>Latencia</strong><br>Tiempo de respuesta.
+          </div>
+          <div class="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+            <strong>Escalabilidad</strong><br>Flexibilidad.
+          </div>
+          <div class="p-3 bg-gray-100 dark:bg-gray-700 rounded-lg">
+            <strong>Costo</strong><br>Proyección.
+          </div>
+        </div>
+
+        <p class="italic text-gray-600 dark:text-gray-300 mt-4">
+          “La nube no reemplaza al data center; lo potencia hacia un ecosistema ágil y sostenible.”
+        </p>
+      </aside>
+
+    </div>
+
+    <!-- Segunda fila -->
+    <section class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-xl mt-8 slide-up">
+      <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">🧪 Guía general de la práctica</h2>
+
+      <div class="space-y-6">
+
+        <div>
+          <h3 class="font-semibold">1. Preparación</h3>
+          <ul class="list-disc ml-6">
+            <li>Crear cuenta educativa cloud.</li>
+            <li>Elegir región adecuada.</li>
+            <li>Revisar free tier y seguridad.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold">2. Despliegue</h3>
+          <ul class="list-disc ml-6">
+            <li>Crear VM Ubuntu Server.</li>
+            <li>Configurar puertos (SSH / HTTP).</li>
+            <li>Instalar Apache o Nginx.</li>
+            <li>Publicar <code>index.html</code>.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold">3. Costos y rendimiento</h3>
+          <ul class="list-disc ml-6">
+            <li>Calcular costo mensual.</li>
+            <li>Comparar con VM local.</li>
+            <li>Evaluar impacto UNS.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-semibold">4. Entregables</h3>
+          <ul class="list-disc ml-6">
+            <li>Capturas del panel.</li>
+            <li>URL pública.</li>
+            <li>Informe técnico.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-gray-200 dark: bg-gray-800 py-6 text-center text-sm mt-10">
+    Curso: <strong>Administración de Centros de Datos</strong> · UNS<br>
+    Material académico para prácticas cloud.
+  </footer>
+  <script>
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.theme = isDark ? "dark" : "light";
+    });
+  </script>
+</body>
+</html>
